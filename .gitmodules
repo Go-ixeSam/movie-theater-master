@@ -1,0 +1,6 @@
+[submodule "booking-service"]
+	path = booking-service
+	url = https://github.com/Go-ixeSam/movie-theater-booking-service.git
+[submodule "payment-service"]
+	path = payment-service
+	url = https://github.com/Go-ixeSam/movie-theater-payment-service.git
