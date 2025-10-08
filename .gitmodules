@@ -4,3 +4,11 @@
 [submodule "payment-service"]
 	path = payment-service
 	url = https://github.com/Go-ixeSam/movie-theater-payment-service.git
+[submodule "notification-service"]
+	path = notification-service
+	url = https://github.com/Go-ixeSam/movie-theater-notification-service.git
+	branch = main
+[submodule "infra-service"]
+	path = infra-service
+	url = https://github.com/Go-ixeSam/movie-theater-infra.git
+	branch = main
