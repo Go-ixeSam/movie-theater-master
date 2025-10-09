@@ -1,0 +1,37 @@
+# <type>(<scope>): <subject>
+#
+# <body>
+#
+# <footer>
+
+# --- COMMIT END ---
+# Type can be 
+#    feat     (new feature)
+#    fix      (bug fix)
+#    docs     (changes to documentation)
+#    style    (formatting, missing semi colons, etc; no code change)
+#    refactor (refactoring production code)
+#    test     (adding missing tests, refactoring tests; no production code change)
+#    chore    (updating grunt tasks etc; no production code change)
+#    perf     (performance improvements)
+#    ci       (CI/CD changes)
+#    build    (build system changes)
+#    revert   (reverts a previous commit)
+# --------------------
+# Scope can be
+#    booking     (booking service)
+#    payment     (payment service) 
+#    notification (notification service)
+#    infra       (infrastructure)
+#    database    (database changes)
+#    api         (API endpoints)
+#    auth        (authentication)
+#    config      (configuration)
+#    docker      (docker changes)
+#    docs        (documentation)
+#    deps        (dependencies)
+# --------------------
+# Subject should use impreative tone and say what you did.
+# The body should go into detail about changes made.
+# The footer should contain any BREAKING CHANGE or reference issues.
+# --------------------
