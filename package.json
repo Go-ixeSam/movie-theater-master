@@ -1,0 +1,48 @@
+{
+  "name": "movie-theater-master",
+  "version": "1.0.0",
+  "description": "Microservices Architecture for Movie Theater Booking System",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Go-ixeSam/movie-theater-master.git"
+  },
+  "scripts": {
+    "commit": "git-cz",
+    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
+    "release": "standard-version",
+    "setup-hooks": "husky install",
+    "lint-commit": "commitlint --from HEAD~1 --to HEAD --verbose",
+    "validate-commits": "commitlint --from=origin/main --to=HEAD --verbose"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.7.2",
+    "@commitlint/config-conventional": "^17.7.0",
+    "commitizen": "^4.3.0",
+    "conventional-changelog-cli": "^4.1.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "husky": "^8.0.3",
+    "standard-version": "^9.5.0"
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "microservices",
+    "movie-theater",
+    "booking-system",
+    "nestjs",
+    "typescript",
+    "postgresql",
+    "rabbitmq",
+    "docker"
+  ],
+  "author": "Go-ixeSam",
+  "license": "UNLICENSED"
+}
