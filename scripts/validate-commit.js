@@ -13,7 +13,8 @@ const validTypes = [
 const validScopes = [
   'booking', 'payment', 'notification', 'infra',
   'database', 'api', 'auth', 'config', 'docker',
-  'docs', 'deps', 'security', 'performance', 'ui', 'release'
+  'docs', 'deps', 'security', 'performance', 'ui', 'release',
+  'validation', 'testing', 'scripts', 'hooks'
 ];
 
 function validateCommit(message) {
