@@ -7,14 +7,14 @@ call npm install
 
 REM 2. Setup git commit template  
 echo 📝 Setting up git commit message template...
-git config commit.template .gitmessage
+git config commit.template configs/.gitmessage
 
 REM 3. Setup husky hooks
 echo 🪝 Setting up git hooks with husky...
 call npx husky install
 
 REM Create commit-msg hook for commitlint
-call npx husky add .husky/commit-msg "npx --no-install commitlint --edit \"$1\""
+call npx husky add .husky/commit-msg "npx --no-install commitlint --config configs/commitlint.config.js --edit \"$1\""
 
 REM Create pre-commit hook for validation
 call npx husky add .husky/pre-commit "echo 🔍 Running pre-commit checks... && npm run validate-commits"

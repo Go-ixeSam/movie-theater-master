@@ -1,179 +1,142 @@
 # 🎬 Movie Theater Master
 
-**Microservices Architecture** cho hệ thống đặt vé xem phim sử dụng NestJS, TypeORM, PostgreSQL và RabbitMQ.
+> **Microservices Architecture for Movie Theater Booking System**
 
-## 📊 Quick Overview
+A modern, scalable movie theater booking system built with microservices architecture using NestJS, TypeORM, PostgreSQL, and RabbitMQ.
 
-| Service | Status | Tech Stack | Progress |
-|---------|--------|------------|----------|
-| 🎫 [Booking Service](./booking-service/) | ✅ Complete | NestJS + TypeORM + PostgreSQL | 100% |
-| 🐳 [Infra Service](./infra-service/) | ✅ Functional | Docker Compose | 85% |
-| 💳 [Payment Service](./payment-service/) | 🔄 Planned | TBD | 15% |
-| 📧 [Notification Service](./notification-service/) | 🔄 Planned | TBD | 15% |
+## 🏗️ Architecture Overview
+
+This system consists of multiple microservices, each handling specific business domains:
+
+- **`booking-service`** - Core booking logic, seat management, and reservations
+- **`payment-service`** - Payment processing and transaction management  
+- **`notification-service`** - Email, SMS, and push notification system
+- **`infra-service`** - Docker Compose setup and infrastructure management
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js v18+
-- Docker & Docker Compose
-- PostgreSQL (or use Docker)
+- Node.js 18+ and npm 9+
+- Docker and Docker Compose
+- Git
 
-### Run the System
+### 1. Clone and Setup
 ```bash
-# 1. Start infrastructure
-cd infra-service
-docker compose up -d
+git clone --recursive https://github.com/Go-ixeSam/movie-theater-master.git
+cd movie-theater-master
 
-# 2. Setup booking service database
+# Install dependencies and setup Git conventions
+npm install
+./scripts/setup-git.bat  # Windows
+# or ./scripts/setup-git.sh  # Linux/macOS
+```
+
+### 2. Infrastructure Setup
+```bash
+cd infra-service
+npm run up  # Start PostgreSQL, RabbitMQ, and services
+```
+
+### 3. Database Setup (Booking Service)
+```bash
 cd ../booking-service
 npm install
 npm run migration:run
 npm run seed:run
-
-# 3. Start booking service
-npm run start:dev
 ```
-
-### Access Points
-- **Booking API**: http://localhost:3000
-- **PostgreSQL**: localhost:5433 (user: postgres, pass: postgres)
-- **RabbitMQ Management**: http://localhost:15672 (guest/guest)
 
 ## 📚 Documentation
 
-### 📋 Project Overview
-- **[PROJECT_ANALYSIS.md](./PROJECT_ANALYSIS.md)** - Comprehensive project analysis & roadmap
+### 📁 Project Documentation
+- [**Project Analysis**](docs/project/PROJECT_ANALYSIS.md) - Comprehensive system analysis and architecture decisions
 
-### 🗄️ Database Documentation  
-- **[Database Setup](./booking-service/docs/database/MIGRATION_GUIDE.md)** - Migration & setup guide
-- **[Sample Data](./booking-service/docs/database/SEEDING_RESULTS.md)** - 208 records với pricing info
-- **[ERD & Relationships](./booking-service/docs/database/DATABASE_RELATIONSHIPS.md)** - Database design deep dive
+### 🔧 Git & Development
+- [**Commit Conventions**](docs/git/COMMIT_CONVENTION.md) - Conventional commits setup and guidelines
+- [**Git Quick Reference**](docs/git/GIT_QUICK_REFERENCE.md) - Essential Git commands and workflows
 
-### 📝 Development Guidelines
-- **[COMMIT_CONVENTION.md](./COMMIT_CONVENTION.md)** - Git commit message standards & tooling
-- **[GIT_QUICK_REFERENCE.md](./GIT_QUICK_REFERENCE.md)** - Quick reference for daily use
+### 🗄️ Database Documentation
+- [**Database Setup Guide**](booking-service/docs/database/MIGRATION_GUIDE.md) - Migration and seeding instructions
+- [**Database Relationships**](booking-service/docs/database/DATABASE_RELATIONSHIPS.md) - Entity relationships and schema design
+- [**Seeding Results**](booking-service/docs/database/SEEDING_RESULTS.md) - Sample data and statistics
 
-## 🎯 Architecture
+## 🛠️ Available Commands
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│  Booking Service│    │ Payment Service │    │Notification Svc │
-│   (NestJS)      │◄──►│   (Planned)     │◄──►│   (Planned)     │
-│   Port: 3000    │    │   Port: 3001    │    │   Port: 3002    │
-└─────────┬───────┘    └─────────┬───────┘    └─────────┬───────┘
-          │                      │                      │
-          └──────────────────────┼──────────────────────┘
-                                 │
-                    ┌─────────────────┐    ┌─────────────────┐
-                    │    RabbitMQ     │    │   PostgreSQL    │
-                    │   Port: 5672    │    │   Port: 5433    │
-                    │ Management:15672│    │   Multi-service │
-                    └─────────────────┘    └─────────────────┘
-```
-
-## 🎬 Business Features
-
-### Current (Booking Service)
-- ✅ **User Management** - Authentication ready với hashed passwords
-- ✅ **Movie Catalog** - 3 sample movies với full metadata  
-- ✅ **Cinema Management** - 2 cinemas với multiple screens
-- ✅ **Seat Booking** - 192 seats với pricing tiers (Regular/VIP/Couple)
-- ✅ **Showtime Scheduling** - 6 sample showtimes
-- ✅ **Complex Pricing** - Base price + seat premiums (180k-250k VND)
-
-### Planned (Other Services)
-- 🔄 **Payment Processing** - VNPay, Momo, ZaloPay integration
-- 🔄 **Notifications** - Email/SMS confirmations
-- 🔄 **Real-time Updates** - WebSocket cho seat availability
-- 🔄 **Admin Dashboard** - Cinema management interface
-
-## 💻 Development
-
-### Booking Service (Ready for API Development)
+### Development
 ```bash
-cd booking-service
-
-# Database operations
-npm run migration:run      # Create tables
-npm run seed:run          # Insert sample data
-npm run migration:revert  # Rollback last migration
-
-# Development
-npm run start:dev         # Hot reload development
-npm run build            # Production build
-npm run test             # Run tests
+npm run commit          # Interactive commit with conventional format
+npm run changelog       # Generate changelog from commits
+npm run release         # Create tagged release
 ```
 
-### Adding New Services
-1. Create service repository
-2. Add to `.gitmodules`  
-3. Update `infra-service/docker-compose.yml`
-4. Configure RabbitMQ event integration
-
-## 📈 Next Steps
-
-### Immediate (Priority 1)
-1. **Build Booking REST APIs** - CRUD operations cho movies, bookings, seats
-2. **Add Authentication** - JWT middleware cho protected routes  
-3. **Implement Payment Service** - Basic VNPay integration
-4. **Setup Event System** - RabbitMQ producers và consumers
-
-### Short-term (Priority 2)
-1. **Notification Service** - Email confirmations
-2. **Admin APIs** - Cinema management endpoints
-3. **Real-time Features** - WebSocket integration
-4. **Comprehensive Testing** - Unit + Integration tests
-
-### Long-term (Priority 3)
-1. **Frontend Applications** - React admin + React Native mobile
-2. **Advanced Features** - Analytics, loyalty programs, AI recommendations
-3. **Production Deployment** - Kubernetes, monitoring, CI/CD
-4. **Scale & Optimize** - Caching, load balancing, multi-region
-
-## 🎯 Business Model
-
-### Revenue Streams
-- **Commission-based**: 3-5% từ mỗi vé bán
-- **Premium Features**: Advanced analytics, marketing tools
-- **White-label**: Licensing cho cinema chains
-
-### Target Market
-- **Primary**: Independent cinemas (easier partnerships)
-- **Secondary**: Regional cinema chains  
-- **Tertiary**: Event venues, auditoriums
-
-## 🏆 Competitive Advantages
-
-- ✅ **Modern Architecture** - Microservices vs legacy monoliths
-- ✅ **Flexible Pricing** - Complex seat types và dynamic pricing
-- ✅ **Real-time Ready** - WebSocket architecture prepared  
-- ✅ **API-first Design** - Easy third-party integrations
-- ✅ **Cloud Native** - Kubernetes và container ready
-
-## 📞 Support & Contributing
-
-### Getting Help
-1. Check [Project Analysis](./PROJECT_ANALYSIS.md) cho comprehensive overview
-2. Review service-specific README files
-3. Check documentation trong `booking-service/docs/`
-
-### Repository Management
+### Infrastructure (infra-service/)
 ```bash
-# Clone với submodules
-git clone --recursive https://github.com/Go-ixeSam/movie-theater-master.git
-
-# Update submodules
-git submodule update --remote --merge
-
-# Add new submodule
-git submodule add <repo-url> <service-name>
+npm run up             # Start all services with Docker Compose
+npm run down           # Stop and remove all containers
+npm run logs           # View all service logs
+npm run restart        # Restart all services
 ```
+
+### Database (booking-service/)
+```bash
+npm run migration:generate  # Generate new migration
+npm run migration:run      # Run pending migrations
+npm run migration:revert   # Revert last migration
+npm run seed:run          # Run database seeding
+```
+
+## 🏢 Services
+
+| Service | Port | Status | Description |
+|---------|------|--------|-------------|
+| **booking-service** | 3000 | ✅ Ready | Booking API with TypeORM + PostgreSQL |
+| **payment-service** | 3001 | 🚧 Planned | Payment processing service |
+| **notification-service** | 3002 | 🚧 Planned | Notification delivery service |
+| **PostgreSQL** | 5433 | ✅ Ready | Primary database |
+| **RabbitMQ** | 5672, 15672 | ✅ Ready | Message broker + Management UI |
+
+## 🗂️ Project Structure
+
+```
+movie-theater-master/
+├── 📁 booking-service/          # Core booking microservice
+├── 📁 payment-service/          # Payment processing (planned)
+├── 📁 notification-service/     # Notification system (planned)
+├── 📁 infra-service/           # Docker infrastructure
+├── 📁 docs/                    # Project documentation
+│   ├── 📁 git/                 # Git conventions & references
+│   └── 📁 project/             # Project analysis & specs
+├── 📁 scripts/                 # Setup and utility scripts
+├── 📁 configs/                 # Configuration files
+└── 📄 package.json             # Root workspace configuration
+```
+
+## 🤝 Contributing
+
+We follow [Conventional Commits](https://www.conventionalcommits.org/) for consistent commit messages:
+
+```bash
+feat(booking): add seat selection API endpoint
+fix(database): resolve migration foreign key constraint  
+docs(readme): update quick start guide
+chore(deps): upgrade typescript to 5.2.2
+```
+
+Use `npm run commit` for interactive commit creation with proper formatting.
+
+## 📊 Current Status
+
+- ✅ **Database Schema**: Complete with 8 entities and relationships
+- ✅ **Sample Data**: 208 records across all entities  
+- ✅ **Infrastructure**: Docker Compose setup ready
+- ✅ **Git Workflow**: Conventional commits and automation
+- 🚧 **API Development**: In progress
+- 🚧 **Payment Integration**: Planned
+- 🚧 **Notification System**: Planned
+
+## 📄 License
+
+This project is licensed under UNLICENSED - see the package.json for details.
 
 ---
 
-**🎬 Ready to revolutionize cinema booking experience!**
-
-**Maintainer**: Go-ixeSam  
-**Last Updated**: October 9, 2025  
-**License**: Private Repository  
-**Status**: MVP Development Phase
+**Built with ❤️ using NestJS, TypeORM, PostgreSQL, and Docker**

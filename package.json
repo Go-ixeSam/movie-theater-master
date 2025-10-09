@@ -12,8 +12,9 @@
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
     "release": "standard-version",
     "setup-hooks": "husky install",
-    "lint-commit": "commitlint --from HEAD~1 --to HEAD --verbose",
-    "validate-commits": "commitlint --from=origin/main --to=HEAD --verbose"
+    "setup-git": "node scripts/setup-git.bat",
+    "lint-commit": "commitlint --config configs/commitlint.config.js --from HEAD~1 --to HEAD --verbose",
+    "validate-commits": "commitlint --config configs/commitlint.config.js --from=origin/main --to=HEAD --verbose"
   },
   "devDependencies": {
     "@commitlint/cli": "^17.7.2",

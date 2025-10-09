@@ -11,14 +11,14 @@ npm install
 
 # 2. Setup git commit template
 echo "📝 Setting up git commit message template..."
-git config commit.template .gitmessage
+git config commit.template configs/.gitmessage
 
 # 3. Setup husky hooks
 echo "🪝 Setting up git hooks with husky..."
 npx husky install
 
 # Create commit-msg hook for commitlint
-npx husky add .husky/commit-msg 'npx --no-install commitlint --edit "$1"'
+npx husky add .husky/commit-msg 'npx --no-install commitlint --config configs/commitlint.config.js --edit "$1"'
 
 # Create pre-commit hook for linting
 npx husky add .husky/pre-commit 'echo "🔍 Running pre-commit checks..." && npm run validate-commits'
