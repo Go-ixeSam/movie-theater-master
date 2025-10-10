@@ -47,14 +47,20 @@ npm run seed:run
 
 ## 📚 Documentation
 
-### 📁 Project Documentation
+### 📁 **[Complete Documentation Hub](docs/README.md)** - Tổng hợp tất cả tài liệu
+
+### 🐳 **Docker & Infrastructure**
+- [**Docker Documentation**](docs/docker/) - Complete Docker setup guide
+- [**Health Checks Guide**](docs/docker/health-checks/) - Health monitoring & debugging
+
+### 📁 **Project Documentation**
 - [**Project Analysis**](docs/project/PROJECT_ANALYSIS.md) - Comprehensive system analysis and architecture decisions
 
-### 🔧 Git & Development
+### 🔧 **Git & Development**
 - [**Commit Conventions**](docs/git/COMMIT_CONVENTION.md) - Conventional commits setup and guidelines
 - [**Git Quick Reference**](docs/git/GIT_QUICK_REFERENCE.md) - Essential Git commands and workflows
 
-### 🗄️ Database Documentation
+### 🗄️ **Database Documentation**
 - [**Database Setup Guide**](booking-service/docs/database/MIGRATION_GUIDE.md) - Migration and seeding instructions
 - [**Database Relationships**](booking-service/docs/database/DATABASE_RELATIONSHIPS.md) - Entity relationships and schema design
 - [**Seeding Results**](booking-service/docs/database/SEEDING_RESULTS.md) - Sample data and statistics
