@@ -8,6 +8,12 @@
     "url": "https://github.com/Go-ixeSam/movie-theater-master.git"
   },
   "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File scripts/start-all-services.ps1",
+    "start:all": "powershell -ExecutionPolicy Bypass -File scripts/start-all-services.ps1",
+    "docker:up": "cd infra-service && docker-compose up --build -d",
+    "docker:down": "cd infra-service && docker-compose down --volumes",
+    "docker:logs": "cd infra-service && docker-compose logs -f",
+    "docker:restart": "cd infra-service && docker-compose restart",
     "commit": "git-cz",
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
     "release": "standard-version",
@@ -46,5 +52,9 @@
     "docker"
   ],
   "author": "Go-ixeSam",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@nestjs/microservices": "^11.1.6",
+    "amqp-connection-manager": "^5.0.0"
+  }
 }
